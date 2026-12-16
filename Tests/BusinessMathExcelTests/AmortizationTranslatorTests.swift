@@ -18,7 +18,7 @@ import Foundation
             paymentFrequency: .monthly,
             amortizationType: .levelPayment
         )
-        return instrument.schedule()
+        return try instrument.schedule()
     }
 
     @Test func translatorCreatesWorkbook() throws {

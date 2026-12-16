@@ -26,7 +26,7 @@ import SwiftXLSX
 ///
 /// let found = SimulationInputs.survey(workbook, sheet: "Model")
 /// print(found.inputCount)                            // 1
-/// print(found.outputs.map(\.reference))              // ["B5"]
+/// print(found.outputs.map(\.cell.reference))         // ["B5"]
 /// ```
 public enum SimulationInputs {
 

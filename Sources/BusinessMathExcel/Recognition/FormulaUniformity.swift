@@ -257,6 +257,15 @@ public struct FormulaUniformity: Sendable {
         case .lessOrEqual(let lhs, let rhs): return "le(\(each(lhs, rhs)))"
         case .function(let name, let args):
             return "\(name)(\(args.map { canonicalShape(of: $0, at: cell) }.joined(separator: ",")))"
+        case .call(let callee, let args):
+            let rendered = args.map { canonicalShape(of: $0, at: cell) }
+            return "call(\(each(callee));\(rendered.joined(separator: ",")))"
+        case .arrayConstant(let rows):
+            // Rows and columns keep separate delimiters, so `{1,2}` and `{1;2}` differ.
+            let rendered = rows.map { row in
+                row.map { canonicalShape(of: $0, at: cell) }.joined(separator: ",")
+            }
+            return "arr(\(rendered.joined(separator: ";")))"
         }
     }
 

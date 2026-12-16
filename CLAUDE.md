@@ -53,26 +53,17 @@ Import:       .xlsx -> SwiftXLSX Workbook -> ModelImporter -> ExcelModel (DAG) -
 
 ## Dependencies
 
-- `SwiftXLSX` — bidirectional .xlsx read/write with FormulaAST. Pinned `.upToNextMinor(from: "0.23.0")` to
-  `github.com/jpurnell/SwiftXLSX`. From 0.12.0 it depends on `SwiftExcelCore`, which holds the
-  spreadsheet vocabulary — `CellValue`, `CellRef`, `FormulaAST`, `ExcelError`,
-  `CellValueProvider`. SwiftXLSX re-exports it, so `import SwiftXLSX` still sees those types and
-  nothing here needed changing.
-- `BusinessMath` — financial/statistical computation. Pinned `exact: "2.15.0"` to
-  `github.com/jpurnell/BusinessMath`. **That `exact:` is now a scheduled build failure — see
-  "The pin that is about to break" below.** 2.7.0 first supplied `ModelDefinition`, `Period`,
-  `PeriodType` and the cycle solvers the recognizer targets; 2.8.0 added the function registry
-  and `PeriodDriver`; 2.9.0 adds the typed layer — `ModelUnit`, `LineItem<U>`, `Expr<U>`,
-  `validateUnits()` — which is what `TypedSourceWriter` emits against.
-- `SwiftXLSX` is Foundation-only. `BusinessMath` is not: from 2.7.0 it pulls
-  swift-numerics, swift-collections, SwiftDeterminism, swift-crypto, and swift-asn1.
-- Local working copies live at `../../../SwiftXLSX` (i.e. `Development/Swift/SwiftXLSX`, not a
-  sibling of this repo) and `../BusinessMath`, but the build resolves
-  the pinned tags from GitHub — editing a sibling checkout does **not** affect this build.
+`Package.swift` is the authority for versions; each is `.upToNextMinor(from:)`.
+
+- `BusinessMath` — financial and statistical computation. Pulls swift-numerics, swift-collections,
+  SwiftDeterminism, swift-crypto and swift-asn1.
+- `SwiftXLSX` — .xlsx read/write with `FormulaAST`. Foundation-only. Re-exports `SwiftExcelCore`.
+- `SwiftExcelFunctions` — the function library and evaluator.
+- Builds resolve tags from GitHub. Editing a sibling checkout does **not** affect this build.
+- When upgrading, work from the bottom up: BusinessMath, SwiftExcelCore, SwiftXLSX,
+  SwiftExcelFunctions, then this repo, releasing each layer before the next pins it.
 - If resolution fails with "does not match previously recorded value", an upstream tag has
-  been moved. `Package.resolved` is not the only record: SwiftPM also keeps a trust-on-first-use
-  fingerprint per version at `~/.swiftpm/security/fingerprints/<package>-<hash>.json`, and it
-  must be corrected too or every resolve keeps failing.
+  been moved. Correct both `Package.resolved` and `~/.swiftpm/security/fingerprints/`.
 
 ## Why the pins are loose
 
@@ -107,11 +98,9 @@ SwiftExcelCore  ←  SwiftXLSX            syntax and storage
 - **SwiftExcelCore** (`../../../SwiftExcelCore`) — the vocabulary: `CellValue`, `CellRef`,
   `FormulaAST`, `ExcelError`, `CellValueProvider`, `CellMatrix`.
 - **SwiftExcelFunctions** (`../../../SwiftExcelFunctions`) — the function library and evaluator.
-  163 functions; 99.62% agreement with Excel's own cached values over 155,897 corpus cells.
+  Its README carries the current coverage and agreement figures.
 
-**This repo now depends on SwiftExcelFunctions**, at `.upToNextMinor(from: "0.7.1")`. The
-sentence here previously said it did not, which was true when written and is the kind of claim
-worth re-reading rather than trusting.
+**This repo depends on SwiftExcelFunctions.**
 
 ## The pin that broke, and how it was fixed
 
@@ -128,13 +117,7 @@ It also recorded that **the fix was ordered and this half could not go first** �
 repo's pin alone does not resolve, because v0.7.1 itself requires BusinessMath `< 3.0.0`. That
 held too: both pins had to move together, after the upstream release existed.
 
-Current state, all three moved in one commit:
-
-| | pinned at |
-|---|---|
-| BusinessMath | `.upToNextMinor(from: "3.0.0-alpha.4")` |
-| SwiftXLSX | `.upToNextMinor(from: "0.25.0")` |
-| SwiftExcelFunctions | `.upToNextMinor(from: "0.9.3")` |
+All three moved in one commit, to the versions current at the time.
 
 **572 tests passed against BusinessMath 3.0.0-alpha.4** (573 as of 2026-10-06, now under Swift Testing). The runbook said to budget for the 3.0.0
 breaking changes — `sampleSize` removed among them — and they cost nothing here. Worth recording:

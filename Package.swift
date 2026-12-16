@@ -10,13 +10,13 @@ let package = Package(
         .library(name: "BusinessMathExcel", targets: ["BusinessMathExcel"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/jpurnell/BusinessMath", .upToNextMinor(from: "3.0.0-alpha.4")),
+        .package(url: "https://github.com/jpurnell/BusinessMath", .upToNextMinor(from: "3.0.0-alpha.22")),
         // `upToNextMinor` rather than `exact:` or `from:`. The family ships breaking
         // changes in minor versions while pre-1.0, so a patch flows freely and a minor
         // stays a deliberate bump. `exact:` deadlocked resolution whenever a shared
         // dependency moved ahead of one consumer.
-        .package(url: "https://github.com/jpurnell/SwiftXLSX", .upToNextMinor(from: "0.25.0")),
-        .package(url: "https://github.com/jpurnell/SwiftExcelFunctions", .upToNextMinor(from: "0.9.3")),
+        .package(url: "https://github.com/jpurnell/SwiftXLSX", .upToNextMinor(from: "0.37.3")),
+        .package(url: "https://github.com/jpurnell/SwiftExcelFunctions", .upToNextMinor(from: "1.0.0-alpha.6")),
         .package(url: "https://github.com/swiftlang/swift-docc-plugin", from: "1.4.3"),
     ],
     targets: [

@@ -4,6 +4,13 @@ All notable changes to BusinessMathExcel will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking: `AmortizationModelBuilder.build(from:)` throws**, because `DebtInstrument.schedule()` now does.
+- **Requires BusinessMath 3.0.0-alpha.22, SwiftXLSX 0.37.3 and SwiftExcelFunctions 1.0.0-alpha.6.**
+- The importer and recognizer handle the formula and value kinds added upstream: `lambda` values,
+  immediately-invoked calls and array constants are reported as unsupported, with the cell named.
+
 ### Fixed
 
 - **Gate telemetry reaches the corpus again, and `consistency` runs instead of skipping.**

@@ -358,7 +358,7 @@ public enum LagDecomposition {
         // function applies its own default, and a `ModelDefinition` rule has no
         // way to say that — writing 0 in its place would produce a model that
         // runs and is quietly wrong.
-        case .error, .concatenate, .missing:
+        case .error, .concatenate, .missing, .call, .arrayConstant:
             diagnostics.append(
                 Diagnostic(
                     severity: .error, code: .unsupportedFormulaNode, cell: cell,

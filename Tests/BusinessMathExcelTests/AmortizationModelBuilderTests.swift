@@ -216,7 +216,7 @@ import SwiftXLSX
             amortizationType: .levelPayment
         )
 
-        let model = AmortizationModelBuilder.build(from: instrument)
+        let model = try AmortizationModelBuilder.build(from: instrument)
         let table = model.table(named: "Schedule")
         #expect(table?.rowCount == 3)
     }

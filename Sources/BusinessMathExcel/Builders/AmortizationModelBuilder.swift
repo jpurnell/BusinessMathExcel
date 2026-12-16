@@ -134,8 +134,10 @@ public enum AmortizationModelBuilder {
     ///
     /// - Parameter instrument: The debt instrument to model.
     /// - Returns: An ``ExcelModel`` ready for export.
-    public static func build(from instrument: DebtInstrument) -> ExcelModel {
-        let schedule = instrument.schedule()
+    /// - Throws: Whatever `DebtInstrument.schedule()` throws when the instrument
+    ///   cannot be scheduled.
+    public static func build(from instrument: DebtInstrument) throws -> ExcelModel {
+        let schedule = try instrument.schedule()
         return build(
             principal: instrument.principal,
             annualRate: instrument.interestRate,

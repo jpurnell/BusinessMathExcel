@@ -288,6 +288,13 @@ public enum ModelImporter {
                         + "\(excelError.rawValue)"
                 )
                 continue
+
+            case .lambda:
+                warnings.append(
+                    "Unsupported cell type 'lambda' at \(label): a function value "
+                        + "has no equivalent in the model"
+                )
+                continue
             }
 
             guard let ref = cellToNode[identity(CellRef(reference))] else { continue }
@@ -367,7 +374,7 @@ public enum ModelImporter {
         switch value {
         case .number, .text, .bool, .formula:
             return true
-        case .blank, .array, .date, .error:
+        case .blank, .array, .date, .error, .lambda:
             return false
         }
     }
@@ -493,7 +500,7 @@ public enum ModelImporter {
         // is not a value, and `ExcelModel`'s `NodeFormula` has no way to say "not
         // there"; substituting one would report that the sheet said something it
         // did not, which is the failure this whole layer is built to avoid.
-        case .sheetRef, .namedRange, .error, .concatenate, .missing:
+        case .sheetRef, .namedRange, .error, .concatenate, .missing, .call, .arrayConstant:
             warnings.append(
                 "Unsupported formula node '\(nodeKindName(ast))' at \(cell); "
                     + "it was replaced with UNSUPPORTED"
@@ -571,6 +578,8 @@ public enum ModelImporter {
         case .greaterOrEqual: return "greaterOrEqual"
         case .lessOrEqual: return "lessOrEqual"
         case .function: return "function"
+        case .call: return "call"
+        case .arrayConstant: return "arrayConstant"
         }
     }
 }

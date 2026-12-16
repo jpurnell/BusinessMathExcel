@@ -27,7 +27,7 @@ import SwiftXLSX
     @Test func theDrawsAreFoundAndIndexed() {
         let found = SimulationInputs.survey(modelWorkbook(), sheet: "Model")
         #expect(found.inputCount == 2)
-        #expect(found.uncertain.map(\.address.reference).sorted() == ["B2", "B3"])
+        #expect(found.uncertain.map(\.address.cell.reference).sorted() == ["B2", "B3"])
         #expect(Set(found.uncertain.map(\.inputIndex)) == [0, 1], "each uncertain cell gets its own index")
     }
 
@@ -35,8 +35,8 @@ import SwiftXLSX
     /// rather than a draw — the marker contributes nothing to the arithmetic.
     @Test func theOutputMarkerIsFoundAndIsNotADraw() {
         let found = SimulationInputs.survey(modelWorkbook(), sheet: "Model")
-        #expect(found.outputs.map(\.reference) == ["B5"])
-        #expect(!found.uncertain.contains { $0.address.reference == "B5" })
+        #expect(found.outputs.map(\.cell.reference) == ["B5"])
+        #expect(!found.uncertain.contains { $0.address.cell.reference == "B5" })
     }
 
     /// A sheet with no simulation in it says so, which is what lets a recognizer skip
