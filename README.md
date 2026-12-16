@@ -26,7 +26,7 @@ Add BusinessMathExcel as a dependency in your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(path: "../BusinessMathExcel"),
+    .package(url: "https://github.com/jpurnell/BusinessMathExcel", .upToNextMinor(from: "0.10.0")),
 ]
 ```
 

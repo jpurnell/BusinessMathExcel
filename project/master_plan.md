@@ -97,7 +97,7 @@ Import: .xlsx -> SwiftXLSX Workbook -> ModelImporter -> ExcelModel (DAG) -> Form
 
 ### Module Status
 
-- [x] BusinessMathExcel — 138 public APIs, 100% documented, 293 tests
+- [x] BusinessMathExcel — 576 tests
 
 ### Project Structure
 
@@ -139,7 +139,7 @@ BusinessMathExcel/
 │   ├── SimulationTranslator.swift        (deprecated)
 │   └── TornadoTranslator.swift           (deprecated)
 ├── Tests/BusinessMathExcelTests/
-│   └── (24 test files, 293 tests)
+│   └── (54 test files, 576 tests)
 └── development-guidelines/               (gitignored)
 ```
 
@@ -184,7 +184,7 @@ BusinessMathExcel/
 - [x] 121 test force unwraps replaced with `try XCTUnwrap`; zero force unwraps in the repo
 - [x] Full gate green: 40 of 45 checkers, 0 errors, 0 warnings, no overrides
 
-### Unreleased — Swift Testing, and a gate that can see the assertions
+### 0.10.0 — Swift Testing, and a gate that can see the assertions
 - [x] Test suite migrated from XCTest to Swift Testing: 50 suites, 572 tests carried over by
       name, none lost; 573 with the one added. Same six corpus tests skip, now by `.enabled(if:)`
 - [x] 84 presence-only assertions (`XCTAssertNotNil`) replaced with unwraps and exact values.
@@ -195,7 +195,7 @@ BusinessMathExcel/
 - [x] Test dates built from one fixed calendar, at noon UTC; suite passes under three time zones
 - [x] Full gate green: 46 of 46 checkers, 0 errors, 0 warnings, no overrides
 
-### Unreleased — Telemetry reaches the corpus again
+### 0.10.0 — Telemetry reaches the corpus again
 - [x] `consistency.corpusPath` is a literal relative path. It had been `${ORG_JUDGEMENT_CORPUS:-}`
       since the 2026-09-12 remediation; the gate never expanded it, wrote 130 telemetry files
       into a directory of that name here, and `consistency` passed by skipping
@@ -406,6 +406,11 @@ BusinessMathExcel/
 
 ---
 
+### 0.10.0 — Current BusinessMath and SwiftExcel family
+- [x] BusinessMath 3.0.0-alpha.22, SwiftXLSX 0.37.3, SwiftExcelFunctions 1.0.0-alpha.6
+- [x] Breaking: `AmortizationModelBuilder.build(from:)` throws
+- [x] Importer and recognizer report the new formula and value kinds as unsupported
+
 ## Future Work
 
 ### The reorientation — proposal §23
@@ -462,7 +467,7 @@ where it was found rather than guessed at here.
 
 ---
 
-**Last Updated:** 2026-12-16 — dependencies moved to BusinessMath 3.0.0-alpha.22, SwiftXLSX 0.37.3 and SwiftExcelFunctions 1.0.0-alpha.6.
+**Last Updated:** 2026-12-16 — reconciled for the **0.10.0** release: test counts refreshed (576), the missing 0.9.0 CHANGELOG section added from the tag message. Earlier the same day: dependencies moved to BusinessMath 3.0.0-alpha.22, SwiftXLSX 0.37.3 and SwiftExcelFunctions 1.0.0-alpha.6.
 
 **Previously:** 2026-10-06 — `corpusPath` repaired and noted under Current Status (telemetry had not reached the corpus since 2026-09-12; see CHANGELOG). Earlier the same day: reconciled after the Swift Testing migration; not a release. The Technology Stack table's Testing row said "XCTest, 293 tests across 24 files" and its Dependencies row still named SwiftXLSX 0.2.0 and BusinessMath 2.2.1 pinned `exact:` — both rows were several releases stale and are corrected to what `Package.swift` and the suite now say (573 tests, 50 suites, 46/46 checkers, 0/0). An "Unreleased" block was added to Current Status for the migration. Not reconciled, and recorded so it is not mistaken for done: the `v0.9.0` tag exists and `CHANGELOG.md` has no 0.9.0 section — its newest release heading is 0.8.0 — and the Module Status line below the stack table still reads "138 public APIs … 293 tests". Neither was touched here because neither could be verified from this change.
 

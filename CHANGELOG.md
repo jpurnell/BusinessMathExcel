@@ -4,35 +4,14 @@ All notable changes to BusinessMathExcel will be documented in this file.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-16
+
 ### Changed
 
 - **Breaking: `AmortizationModelBuilder.build(from:)` throws**, because `DebtInstrument.schedule()` now does.
 - **Requires BusinessMath 3.0.0-alpha.22, SwiftXLSX 0.37.3 and SwiftExcelFunctions 1.0.0-alpha.6.**
 - The importer and recognizer handle the formula and value kinds added upstream: `lambda` values,
   immediately-invoked calls and array constants are reported as unsupported, with the cell named.
-
-### Fixed
-
-- **Gate telemetry reaches the corpus again, and `consistency` runs instead of skipping.**
-  `.quality-gate.yml` carried `corpusPath: ${ORG_JUDGEMENT_CORPUS:-}` from the 2026-09-12 history
-  remediation, which replaced an absolute path so that none would be published here. The gate
-  does not expand shell syntax in its config. It used the string as a relative path, so every run
-  since created and wrote into a directory literally named `${ORG_JUDGEMENT_CORPUS:-}` in this
-  checkout — 130 telemetry files, 2026-09-12 to 2026-10-06 — and none of it reached the corpus.
-  `consistency` was pointed at that directory, found no pulse in it, and printed `PASSED` over a
-  note saying it had skipped. Exporting the variable changed nothing; it was never read.
-
-  `corpusPath` is now `../../../Tools/org-judgement-corpus`, a literal relative path: the form the gated
-  repositories that sit beside the corpus already use, and one that still publishes no absolute
-  path. With it, `--check all` is 46 of 46, 0 errors, 0 warnings, and `consistency` audited the
-  run for the first time since the remediation: score 1.00 against a 0.70 threshold, no findings.
-  
-  The stranded telemetry was moved, not deleted — out of this repository and into a holding
-  directory in the corpus, beside `telemetry/` and unread by anything, with a note on what a
-  merge would involve. No source changed. The gate itself is being fixed separately to refuse a
-  path it cannot use as written rather than act on it.
-
-### Changed
 
 - **The test suite is Swift Testing, not XCTest.** All 50 suites, 572 tests, carried over by name
   with none lost; the suite is 573 with the one test added below. The six corpus tests that
@@ -82,6 +61,32 @@ All notable changes to BusinessMathExcel will be documented in this file.
 
 - A test that every Monte Carlo percentile row carries the label and the fraction of the same
   whole percent — all eight rows, where the suite previously checked that `A8` read `P5`.
+
+### Fixed
+
+- **Gate telemetry reaches the corpus again, and `consistency` runs instead of skipping.**
+  `.quality-gate.yml` carried `corpusPath: ${ORG_JUDGEMENT_CORPUS:-}` from the 2026-09-12 history
+  remediation, which replaced an absolute path so that none would be published here. The gate
+  does not expand shell syntax in its config. It used the string as a relative path, so every run
+  since created and wrote into a directory literally named `${ORG_JUDGEMENT_CORPUS:-}` in this
+  checkout — 130 telemetry files, 2026-09-12 to 2026-10-06 — and none of it reached the corpus.
+  `consistency` was pointed at that directory, found no pulse in it, and printed `PASSED` over a
+  note saying it had skipped. Exporting the variable changed nothing; it was never read.
+
+  `corpusPath` is now `../../../Tools/org-judgement-corpus`, a literal relative path: the form the gated
+  repositories that sit beside the corpus already use, and one that still publishes no absolute
+  path. With it, `--check all` is 46 of 46, 0 errors, 0 warnings, and `consistency` audited the
+  run for the first time since the remediation: score 1.00 against a 0.70 threshold, no findings.
+  
+  The stranded telemetry was moved, not deleted — out of this repository and into a holding
+  directory in the corpus, beside `telemetry/` and unread by anything, with a note on what a
+  merge would involve. No source changed. The gate itself is being fixed separately to refuse a
+  path it cannot use as written rather than act on it.
+
+## [0.9.0] - 2026-09-12
+
+The first release on the rebuilt history. The repository's git history was replaced that day;
+the code is unchanged. It supersedes the v0.6.0–v0.8.0 tags, which no longer exist.
 
 ## [0.8.0] - 2026-09-10
 
